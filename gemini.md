@@ -1,6 +1,6 @@
 # Full Stack Health Check Application
 
-A simple full-stack web application featuring a Node.js backend with Express and SQLite, paired with a React frontend using Bootstrap and FontAwesome.
+A simple full-stack web application featuring a Node.js backend with Express and SQLite, paired with a React frontend using Bootstrap and FontAwesome. This project has been enhanced with a full-featured dark mode and a paginated view for health check summaries.
 
 ## 🏗️ Project Structure
 
@@ -20,9 +20,14 @@ project-root/
 │   │   ├── App.js
 │   │   ├── index.js
 │   │   ├── index.css
-│   │   └── components/
-│   │       ├── HealthCheck.js
-│   │       └── HealthCheckSummary.js
+│   │   ├── components/
+│   │   │   ├── HealthCheck.js
+│   │   │   ├── HealthCheckSummary.js
+│   │   │   ├── Items.js
+│   │   │   ├── Modal.js
+│   │   │   └── ThemeToggler.js
+│   │   └── context/
+│   │       └── ThemeContext.js
 └── README.md
 ```
 
@@ -91,7 +96,7 @@ Frontend will run on `http://localhost:3000`
 | Method | Endpoint           | Description                       |
 | ------ | ------------------ | --------------------------------- |
 | GET    | `/api/healthcheck` | Returns application health status |
-| GET    | `/api/healthcheck/summary` | Returns a summary of all health checks |
+| GET    | `/api/healthcheck/summary` | Returns a paginated summary of all health checks. Use `?page=X&limit=Y` query parameters. |
 
 ### Database Schema
 
@@ -117,11 +122,21 @@ CREATE TABLE health_checks (
 
 ### Features
 
-- Responsive design with Bootstrap
-- FontAwesome icons for enhanced UI
-- Health check status display
-- Real-time API communication
-- Routing with React Router
+- **Theming**: Full-featured, persistent light/dark mode.
+- **Pagination**: Paginated view for the health check summary.
+- **Responsive Design**: Adapts to different screen sizes with Bootstrap.
+- **Real-time API Communication**: Fetches and displays data from the backend.
+- **Routing**: Uses React Router for navigation.
+- **Enhanced UI**: FontAwesome icons and improved contrast for better user experience.
+
+## 🎨 Theming & UI
+
+The application includes a robust theming system that allows users to switch between a light and a dark mode. The selected theme is persisted in the browser's local storage.
+
+- **ThemeContext**: A React context (`src/context/ThemeContext.js`) manages the current theme state.
+- **CSS Variables**: The theme is implemented using CSS variables for easy customization. Styles for both themes are defined in `src/index.css`.
+- **Theme Toggler**: A simple toggle switch component (`src/components/ThemeToggler.js`) allows users to change the theme.
+- **Improved UX**: The light theme has been softened from a stark white to a more pleasant off-white background for better readability.
 
 ## 📝 Environment Variables
 

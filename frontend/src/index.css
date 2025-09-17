@@ -1,5 +1,5 @@
 :root {
-  --background-color: #fff;
+  --background-color: #f8f9fa;
   --text-color: #212529;
   --card-bg: #fff;
   --table-striped-bg: #f2f2f2;
@@ -52,6 +52,13 @@ body {
   background-color: #3c4247;
 }
 
+[data-theme='dark'] .table {
+  --bs-table-bg: var(--card-bg);
+  --bs-table-color: var(--text-color);
+  --bs-table-border-color: var(--border-color);
+  --bs-table-striped-bg: var(--table-striped-bg);
+}
+
 .modal-content {
   background-color: var(--card-bg);
   color: var(--text-color);
@@ -92,6 +99,24 @@ body {
 
 [data-theme='dark'] .nav-link {
   color: #f8f9fa !important;
+}
+
+[data-theme='dark'] .pagination .page-link {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+[data-theme='dark'] .pagination .page-item.active .page-link {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: #fff;
+}
+
+[data-theme='dark'] .pagination .page-item.disabled .page-link {
+  background-color: var(--card-bg);
+  color: #6c757d;
+  border-color: var(--border-color);
 }
 
 code {
